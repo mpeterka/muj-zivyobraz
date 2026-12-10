@@ -24,7 +24,7 @@ class IrozhlasTest(unittest.TestCase):
             '<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel>'
             '<title>iROZHLAS.cz</title>' + ''.join(items) + '</channel></rss>')
         self.assertEqual(irozhlas.get_irozhlas_values(), {
-            'irozhlas': 'První zpráva o "něčem"\nDruhá\nTřetí\nČtvrtá\nPátá'})
+            'irozhlas': 'První zpráva o "něčem"\n\nDruhá\n\nTřetí\n\nČtvrtá\n\nPátá'})
 
     @patch.object(irozhlas.requests, 'get')
     def test_failure_keeps_previous_value(self, get):

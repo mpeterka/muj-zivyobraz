@@ -27,7 +27,7 @@ def get_irozhlas_values():
                 break
         if not titles:
             raise ValueError('RSS neobsahuje titulky')
-        return {'irozhlas': '\n'.join(titles)}
+        return {'irozhlas': '\n\n'.join(titles)}
     except (requests.exceptions.RequestException, ElementTree.ParseError, ValueError) as error:
         logger.warning('Titulky iROZHLAS se nenačetly: %s', error)
         return {}

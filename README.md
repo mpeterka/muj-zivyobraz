@@ -155,7 +155,7 @@ Kalendář ani síťový zdroj se pro výpočet nepoužívá.
 
 ### iROZHLAS
 `irozhlas` obsahuje pět nejnovějších titulků z [iROZHLAS.cz](https://www.irozhlas.cz/),
-každý na samostatném řádku. Čte se RSS `https://www.irozhlas.cz/rss/irozhlas`,
+oddělených prázdným řádkem. Čte se RSS `https://www.irozhlas.cz/rss/irozhlas`,
 protože titulní strana vrací automatům JavaScriptovou výzvu. Obnovuje se při startu,
 na SIGUSR1 a každých 30 minut; při chybě zůstane předchozí hodnota.
 

@@ -21,6 +21,7 @@ from functions.vtipy import get_vtipy_values
 from functions.detske_prace import get_detske_prace_values
 from functions.slunce import get_slunce_zitra_values
 from functions.pranostika import get_pranostika_values
+from functions.irozhlas import get_irozhlas_values
 
 # Logging setup
 logging.basicConfig(
@@ -244,6 +245,13 @@ def job_vtipy():
         call_function_multiple(values)
 
 
+@track_job
+def job_irozhlas():
+    values = get_irozhlas_values()
+    if values:
+        call_function_multiple(values)
+
+
 def signal_handler_run_all(signum, frame):
     """SIGUSR1: Run all jobs immediately"""
     logger.info("⚡ Signal SIGUSR1 received - running all jobs")
@@ -264,6 +272,7 @@ def signal_handler_run_all(signum, frame):
     job_wiki_dnesek_v_minulosti()
     job_wiki_aktuality()
     job_vtipy()
+    job_irozhlas()
 
 
 def signal_handler_shutdown(signum, frame):
@@ -465,6 +474,16 @@ def main():
         misfire_grace_time=300
     )
 
+    # News headlines change often; refresh every 30 minutes.
+    scheduler.add_job(
+        job_irozhlas,
+        'interval',
+        minutes=30,
+        id='irozhlas',
+        name='iRozhlas function',
+        misfire_grace_time=300
+    )
+
     # Run first jobs immediately
     logger.info("Running initial jobs...")
     job_popelnice()
@@ -484,6 +503,7 @@ def main():
     job_wiki_dnesek_v_minulosti()
     job_wiki_aktuality()
     job_vtipy()
+    job_irozhlas()
 
     logger.info("Scheduler started. Jobs will run every hour.")
     scheduler.start()

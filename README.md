@@ -153,6 +153,12 @@ Služby platí i o víkendu a mění se v pondělí v 00:00 (`Europe/Prague`).
 Hodnoty se obnoví při startu, na SIGUSR1 a denně v 00:00, 6:00, 12:00 a 18:00.
 Kalendář ani síťový zdroj se pro výpočet nepoužívá.
 
+### iROZHLAS
+`irozhlas` obsahuje pět nejnovějších titulků z [iROZHLAS.cz](https://www.irozhlas.cz/),
+každý na samostatném řádku. Čte se RSS `https://www.irozhlas.cz/rss/irozhlas`,
+protože titulní strana vrací automatům JavaScriptovou výzvu. Obnovuje se při startu,
+na SIGUSR1 a každých 30 minut; při chybě zůstane předchozí hodnota.
+
 ### Popelnice
 Odesílá stav popelnice:
 - **pondělí**: `trash3-fill` (naplný den)
